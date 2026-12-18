@@ -1,0 +1,363 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Meme corpus project_v1",
+  "type": "object",
+  "required": [
+    "id",
+    "source_dataset",
+    "image",
+    "text",
+    "context_text",
+    "description",
+    "split",
+    "dataset_domain",
+    "labels",
+    "phenomena",
+    "topic",
+    "target",
+    "attack_types",
+    "auxiliary_labels",
+    "annotation",
+    "ref",
+    "image_validation",
+    "duplicate_group_id",
+    "image_group_id",
+    "canonical_id"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_dataset": {
+      "type": "string"
+    },
+    "image": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "properties": {
+            "archive": {
+              "type": "string"
+            },
+            "member": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "archive",
+            "member"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "context_text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "split": {
+      "enum": [
+        "train",
+        "val",
+        "test",
+        "unassigned",
+        "conflict"
+      ]
+    },
+    "dataset_domain": {
+      "type": "string"
+    },
+    "labels": {
+      "type": "object",
+      "properties": {
+        "identity_hate": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "other_abusive_attack": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "offensive": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "aggressive": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "toxic": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "harmful": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "identity_hate",
+        "other_abusive_attack",
+        "offensive",
+        "aggressive",
+        "toxic",
+        "harmful"
+      ],
+      "additionalProperties": false
+    },
+    "phenomena": {
+      "type": "object",
+      "properties": {
+        "racism": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "misogyny": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "homophobia": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "identity_stereotyping": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "objectification": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "racism",
+        "misogyny",
+        "homophobia",
+        "identity_stereotyping",
+        "objectification"
+      ],
+      "additionalProperties": false
+    },
+    "topic": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "attack_types": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    "target": {
+      "type": "object",
+      "required": [
+        "entity_type",
+        "identity_categories",
+        "identity_groups"
+      ],
+      "properties": {
+        "entity_type": {
+          "enum": [
+            "individual",
+            "community",
+            "organization",
+            "society",
+            "undirected",
+            "mixed",
+            "none",
+            null
+          ]
+        },
+        "identity_categories": {
+          "type": "object",
+          "properties": {
+            "race_ethnicity": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "nationality": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "religion": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "sex": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "gender_identity": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "sexual_orientation": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "disability": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "caste": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "immigration_status": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "serious_disease": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "race_ethnicity",
+            "nationality",
+            "religion",
+            "sex",
+            "gender_identity",
+            "sexual_orientation",
+            "disability",
+            "caste",
+            "immigration_status",
+            "serious_disease"
+          ],
+          "additionalProperties": false
+        },
+        "identity_groups": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "auxiliary_labels": {
+      "type": "object"
+    },
+    "annotation": {
+      "type": "object",
+      "required": [
+        "definition_version",
+        "field_sources",
+        "mapping_rules",
+        "conflicts",
+        "review_status"
+      ],
+      "properties": {
+        "definition_version": {
+          "const": "project_v1"
+        }
+      }
+    },
+    "ref": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "source_dataset",
+          "original_id",
+          "original_split",
+          "source_file",
+          "row_or_key",
+          "paper_url",
+          "original_annotations"
+        ]
+      }
+    },
+    "image_validation": {
+      "type": "object",
+      "required": [
+        "status",
+        "error"
+      ]
+    },
+    "duplicate_group_id": {
+      "type": "string"
+    },
+    "image_group_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "canonical_id": {
+      "type": "string"
+    }
+  }
+}

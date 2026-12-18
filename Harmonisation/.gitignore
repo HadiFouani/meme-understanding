@@ -1,0 +1,5 @@
+.venv/
+cache/
+*.partial
+__pycache__/
+test_artifacts/

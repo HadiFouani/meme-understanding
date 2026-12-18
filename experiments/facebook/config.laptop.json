@@ -1,0 +1,32 @@
+{
+  "extends": "config.json",
+  "model": {
+    "local_cache_dir": "model/local_cache/qwen3_vl_8b/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "min_pixels": 65536,
+    "max_pixels": 65536,
+    "max_input_tokens": 4096
+  },
+  "paths": {
+    "runs_root": "data/WEIGHTS/experiments/facebook_laptop"
+  },
+  "data": {
+    "baseline_val_size": 32,
+    "split_protocol": "official",
+    "manifest_dir": "experiments/facebook/prepared_official",
+    "audit_cache_dir": "experiments/facebook/prepared"
+  },
+  "training": {
+    "gradient_accumulation_steps": 4,
+    "max_sequence_length": 1024,
+    "lora_rank": 4,
+    "lora_alpha": 8,
+    "lora_dropout": 0.05
+  },
+  "laptop": {
+    "pilot_examples": 32,
+    "validation_examples": 8,
+    "adapter_last_layers": 4,
+    "cpu_threads": 4,
+    "default_max_steps": 2
+  }
+}

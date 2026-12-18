@@ -1,0 +1,49 @@
+{
+  "status": "passed",
+  "schema": "corpus_schema.json (Draft-7-equivalent constraint subset)",
+  "record_counts": {
+    "master": 200291,
+    "FHM_FHM-FG": 12140,
+    "MAMI": 11000,
+    "PrideMM": 5063,
+    "ToxicTAGS": 6300,
+    "CrisisHateMM": 6753,
+    "MIMIC": 952,
+    "MMHS150K": 149823,
+    "HatReD": 3228,
+    "HarMeme": 3544,
+    "MultiOFF": 743,
+    "GuardHarMem": 6450
+  },
+  "source_references_preserved": {
+    "master": 245663,
+    "FHM_FHM-FG": 23080,
+    "MAMI": 21000,
+    "PrideMM": 5063,
+    "ToxicTAGS": 6300,
+    "CrisisHateMM": 6914,
+    "MIMIC": 953,
+    "MMHS150K": 149823,
+    "HatReD": 9684,
+    "HarMeme": 4793,
+    "MultiOFF": 743,
+    "GuardHarMem": 17310
+  },
+  "records_with_ai_review_provenance": {
+    "master": 66,
+    "FHM_FHM-FG": 6,
+    "MAMI": 6,
+    "PrideMM": 6,
+    "ToxicTAGS": 6,
+    "CrisisHateMM": 6,
+    "MIMIC": 6,
+    "MMHS150K": 6,
+    "HatReD": 6,
+    "HarMeme": 6,
+    "MultiOFF": 6,
+    "GuardHarMem": 6
+  },
+  "missing_canonical_links": 0,
+  "duplicate_record_ids": 0,
+  "scope": "Structure, provenance presence, IDs and canonical references; not independent semantic label validation or a new full image audit."
+}

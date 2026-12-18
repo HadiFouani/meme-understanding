@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "model": {
+    "name": "qwen3_vl_8b",
+    "repo_id": "Qwen/Qwen3-VL-8B-Instruct",
+    "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "base_dir": "data/WEIGHTS/base_models/qwen3_vl_8b/0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "dtype": "float16",
+    "attention": "sdpa",
+    "min_pixels": 65536,
+    "max_pixels": 147456,
+    "max_input_tokens": 8192,
+    "cpu_head_below_gib": 10
+  },
+  "data": {
+    "raw_root": "data/FHM_FHM-FG/raw",
+    "harmonised_file": "data/MEME DATASET HARMONISED/normalized/FHM_FHM-FG.jsonl",
+    "manifest_dir": "experiments/facebook/prepared",
+    "seed": 42,
+    "val_fraction": 0.15,
+    "pilot_train_size": 256,
+    "matched_train_size": 16,
+    "baseline_val_size": 128,
+    "baseline_test_size": 200,
+    "near_duplicate_hamming": 4,
+    "template_review_file": "experiments/facebook/reviews/template_review.json",
+    "near_duplicate_review_file": "experiments/facebook/reviews/near_duplicate_review.csv",
+    "group_overrides_file": "experiments/facebook/reviews/group_overrides.csv"
+  },
+  "paths": {
+    "runs_root": "data/WEIGHTS/experiments/facebook"
+  },
+  "execution": {
+    "allow_inference": false,
+    "allow_training": false,
+    "allow_wsp": false
+  },
+  "baseline": {
+    "variants": ["standard", "reworded", "concise"],
+    "shots": [0, 2],
+    "max_new_tokens": 32,
+    "input_mode": "image_text"
+  },
+  "training": {
+    "epochs": 1,
+    "learning_rate": 0.0001,
+    "gradient_accumulation_steps": 16,
+    "max_sequence_length": 4096,
+    "pilot_max_steps": 32,
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "save_total_limit": 2,
+    "min_vram_gb": 20
+  },
+  "wsp": {
+    "max_candidates": 8,
+    "max_forward_passes": 1200,
+    "max_wall_seconds": 1800,
+    "max_changed_elements": 8192,
+    "max_relative_l2": 0.05,
+    "max_new_tokens": 32,
+    "val_size": 32,
+    "max_editor_calls": 0,
+    "max_editor_tokens": 0
+  }
+}

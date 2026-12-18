@@ -1,0 +1,190 @@
+% Upload this file to Overleaf as main.tex and compile with pdfLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2cm]{geometry}
+\usepackage{booktabs,tabularx,array,enumitem}
+\usepackage{xurl}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{nosep,leftmargin=*}
+\setlist[enumerate]{nosep,leftmargin=*}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{Meme Dataset Preparation and Harmonisation\\\large Progress Report}
+\author{}
+\date{Status as of 18 November 2026}
+
+\begin{document}
+\maketitle
+
+\section{Data collected and stored}
+
+Eleven resources have been acquired and converted into a common representation.
+Original images, archives and annotations are retained in
+\path{data}. The exports are stored separately in
+\path{data/MEME DATASET HARMONISED}.
+Images are referenced by relative paths or archive/member pairs; they are not
+duplicated inside every JSON record. Dataset access conditions remain applicable.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l r Y@{}}
+\toprule
+\textbf{Resource} & \textbf{Records} & \textbf{Original annotation focus} \\
+\midrule
+FHM + FHM-FG & 12,140 & General hate; protected targets and attack types. \\
+MAMI & 11,000 & Misogyny and associated subtypes. \\
+PrideMM & 5,063 & Hate, targets, stance and humour in LGBTQ+ contexts. \\
+ToxicTAGS & 6,300 & Toxicity and fine-grained content categories. \\
+CrisisHateMM & 6,753 & Crisis-related hate and targeted entities. \\
+MIMIC & 952 & Anti-Muslim hate / Islamophobia. \\
+MMHS150K & 149,823 & Multimodal social-media hate and annotator category votes. \\
+HatReD & 3,228 & Explanations and targets linked to hateful FHM examples. \\
+HarMeme & 3,544 & Harmfulness severity and targeted entities. \\
+MultiOFF & 743 & Offensive versus non-offensive content. \\
+GuardHarMem & 6,450 & Harmfulness and release-specific content categories. \\
+\midrule
+\textbf{Normalised source total} & \textbf{205,996} & Before cross-resource consolidation. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+These are counts in our processed release files, not necessarily the counts
+reported in the papers. The consolidated file contains \textbf{200,291 records}.
+This is not a claim of 200,291 independent, fully audited meme images:
+resources overlap, some images have different external contexts, and MMHS150K
+also contains social-media posts beyond conventional memes.
+
+\section{Common representation and semantic policy}
+
+Each dataset has its own JSONL file in \path{normalized/}; a combined
+\path{master_corpus.jsonl} retains links to source annotations.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l Y@{}}
+\toprule
+\textbf{Information} & \textbf{Main fields} \\
+\midrule
+Identification & \texttt{id}, \texttt{source\_dataset}, \texttt{canonical\_id}, \texttt{split}. \\
+Inputs & \texttt{image}, \texttt{text}, \texttt{context\_text}, optional \texttt{description}. \\
+Behaviour labels & Identity hate, other abusive attack, offensiveness, aggression, toxicity and harmfulness. \\
+Targets and topics & Target entity type, identity categories and named groups; per-example topics remain separate from the dataset domain. \\
+Additional annotations & Phenomena, attack types and source-specific \texttt{auxiliary\_labels}. \\
+Traceability & \texttt{ref}, original annotations, mapping/review provenance, conflicts, image-validation evidence and duplicate-group links. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Identity hate} means an attack against people because of an actual or
+perceived protected identity. Our project definition also includes endorsed
+identity stereotypes and objectification. Abuse based on conduct or opinions is
+represented separately. Hate, offense, toxicity, harm and misogyny are therefore
+not collapsed into one interchangeable class.
+
+Binary project fields have three possible values: \texttt{true} (present),
+\texttt{false} (assessed absent within the relevant definition), and
+\texttt{null} (unknown, unassessed, ambiguous or unresolved).
+\textbf{Unknown values are never converted automatically into negatives.}
+For example, a non-Islamophobic meme is not necessarily free of other hate.
+Similarly, Facebook's original non-hate label is preserved separately when it
+does not establish a negative under our expanded project definition.
+
+\section{Processing completed and remaining limitations}
+
+\begin{enumerate}
+    \item \textbf{Ingestion:} dataset-specific readers handle the heterogeneous
+    CSV, JSON/JSONL and archive layouts, joining available text, images and annotations.
+    \item \textbf{Normalisation:} identifiers and splits are standardised;
+    whitespace is cleaned while original text and labels remain traceable.
+    Source labels are mapped only where their meanings support a project field.
+    \item \textbf{Consolidation:} overlapping annotation views are joined rather
+    than counted as independent data. In particular, HatReD enriches FHM examples.
+    MAMI filename collisions are resolved using the original partitions.
+    Conflicting annotations and splits are retained and flagged.
+    \item \textbf{Image and duplicate evidence:} historical integrity/decode
+    results, acquisition hashes, shared image locations and available fresh
+    pixel hashes are used. Archive CRC equality alone is not proof of identical images.
+    \item \textbf{Export checks:} structural validation passed for the individual
+    exports and master file, with no duplicate record identifiers or missing
+    canonical links. This does not independently validate annotation semantics.
+    \item \textbf{Access:} \texttt{get\_meme(id)} returns the stored JSON record
+    and decoded image, including images read from archives.
+\end{enumerate}
+
+\textbf{AI pilot.} A small AI review covered \textbf{66 records} and filled
+\textbf{220 previously missing fields}, with provenance retained. These judgments
+are provisional and were \textbf{not independently human-validated}.
+A separate classifier pilot did not meet the quality gate for bulk filling.
+Consequently, the corpus has not been completely relabelled by AI.
+
+\textbf{Still required.} Complete fresh pixel-level and near-duplicate checking,
+task-specific leakage-safe partitions, and further semantic validation remain
+unfinished. The schema and mapping rules are documented in
+\path{corpus_schema.json}, \path{mapping_policy.json} and \path{project_v1.txt}.
+Record counts and validation scope come from
+\path{normalization_result.json} and \path{export_validation.json}.
+
+\section{Additional datasets worth considering}
+
+The following resources are \textbf{not part of the current eleven-source corpus}.
+Their publications and releases were checked, but they have not been downloaded,
+normalised or audited against our existing images. All would require the same
+provenance, definition and duplicate checks before inclusion.
+
+\subsection{FBHM: first priority for English diagnostic evaluation}
+
+\href{https://aclanthology.org/2026.emnlp-main.1596/}{Paper};
+\href{https://huggingface.co/datasets/nrizwan/FBHM}{official dataset release}.
+
+FBHM is a controlled English benchmark of \textbf{5,000 memes}, with 25
+functionalities and ten target communities. It is distinct from Facebook FHM.
+The release provides \texttt{img\_id}, \texttt{img}, \texttt{text}, a binary
+\texttt{label}, and \texttt{functionality}. Its fields fit our representation
+well: preserve the original hate label, map compatible project labels after
+definition review, and retain functionality as auxiliary metadata. Group variants
+of the same base meme when splitting. Its strongest role is held-out robustness
+testing, rather than simply enlarging training with template variants.
+
+\subsection{Multi\texorpdfstring{$^3$}{3}Hate: a small cross-cultural benchmark}
+
+\href{https://aclanthology.org/2025.naacl-long.490/}{Paper};
+\href{https://github.com/MinhDucBui/Multi3Hate}{official release}.
+
+This resource contains \textbf{300 parallel base memes in five languages},
+including English. It provides language-specific images, aggregated labels and
+individual annotator judgments. The English portion is useful for compact
+evaluation; the five versions are not 1,500 independent base memes. Preserve
+annotator/country information and disagreements instead of silently assigning
+one universal label. Keep parallel variants in the same partition. Identity
+targets not explicitly annotated should remain unknown.
+
+\subsection{M\texorpdfstring{$^3$}{3}: richer contextual examples}
+
+\href{https://arxiv.org/abs/2603.21686}{Paper (2026 preprint)};
+\href{https://github.com/mira-ai-lab/M3}{official release}.
+
+The release describes \textbf{2,455 image--post examples} spanning English,
+Chinese and Arabic, with hate/normal labels, category lists and rationales.
+Start with an explicitly identified English subset; its exact size still needs
+checking. Map \texttt{img\_text} to embedded text and \texttt{post\_text} to
+external context. Preserve rationales as annotations, not classification inputs.
+The category list mixes identity categories with politics, violence and public
+health, so it must not be copied wholesale into identity targets. Context-dependent
+examples should be evaluated separately from image-only memes.
+
+\paragraph{Resources not counted as new independent data.}
+\href{https://aclanthology.org/2025.emnlp-main.1539/}{MemeXplain/MemeIntel}
+offers explanation enrichment for existing benchmarks, including English FHM;
+its English hate component should not be counted as a new independent image corpus.
+More generally, collections or reannotations must be joined to their original
+examples and checked for overlap before increasing corpus-size claims.
+
+\paragraph{Next step.}
+Prioritise FBHM for robustness evaluation and Multi$^3$Hate for a small
+disagreement-aware evaluation. Consider M$^3$ when external context and explanation
+annotations become part of the study. None of these additions requires filling
+every missing project field: faithful partial annotation remains acceptable.
+
+\end{document}

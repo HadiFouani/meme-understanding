@@ -1,0 +1,53 @@
+{
+  "qwen3_vl_8b": {
+    "status": "meta_structure_verified",
+    "module_paths": {
+      "model.language_model": true,
+      "model.visual": true,
+      "model.visual.merger": true,
+      "model.visual.deepstack_merger_list": true
+    },
+    "lm_lora_target_count": 252,
+    "visual_lora_target_count": 108,
+    "parameter_count": 8767123696,
+    "all_parameters_meta": true
+  },
+  "internvl3_5_8b": {
+    "status": "meta_structure_verified",
+    "module_paths": {
+      "model.language_model": true,
+      "model.vision_tower": true,
+      "model.multi_modal_projector": true
+    },
+    "lm_lora_target_count": 252,
+    "visual_lora_target_count": 144,
+    "parameter_count": 8528318464,
+    "all_parameters_meta": true
+  },
+  "gemma4_12b": {
+    "status": "meta_structure_verified",
+    "module_paths": {
+      "model.language_model": true,
+      "model.embed_vision": true
+    },
+    "lm_lora_target_count": 328,
+    "visual_lora_target_count": 2,
+    "parameter_count": 12966363136,
+    "all_parameters_meta": true
+  },
+  "phi4_multimodal": {
+    "status": "requires_separate_publisher_compatibility_validation"
+  },
+  "llava_next_7b": {
+    "status": "meta_structure_verified",
+    "module_paths": {
+      "model.language_model": true,
+      "model.vision_tower": true,
+      "model.multi_modal_projector": true
+    },
+    "lm_lora_target_count": 224,
+    "visual_lora_target_count": 144,
+    "parameter_count": 7566747648,
+    "all_parameters_meta": true
+  }
+}

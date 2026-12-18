@@ -1,0 +1,17 @@
+{
+  "source_records": 205996,
+  "master_records": 200291,
+  "report_path": "data\\MEME DATASET HARMONISED\\reports\\coverage.json",
+  "fresh_complete_pixel_scan": false,
+  "ai_review": {
+    "records": 66,
+    "human_validated": false,
+    "filled_fields": 220,
+    "disagreement_or_abstention_events": 8,
+    "identity_hate_judgments": {
+      "false": 46,
+      "true": 9,
+      "unknown": 11
+    }
+  }
+}

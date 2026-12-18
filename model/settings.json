@@ -1,0 +1,24 @@
+{
+  "data_root": "data",
+  "corpus_root": "data/MEME DATASET HARMONISED",
+  "weights_root": "data/WEIGHTS",
+  "default_model": "qwen3_vl_8b",
+  "default_architecture": "A",
+  "default_strategy": "lora_lm",
+  "quantization": "4bit",
+  "dtype": "float16",
+  "attention": "sdpa",
+  "task": "labels.identity_hate",
+  "seed": 42,
+  "training_enabled": false,
+  "lora": {"r": 16, "alpha": 32, "dropout": 0.05},
+  "sft": {
+    "epochs": 3,
+    "learning_rate": 0.0001,
+    "batch_size": 1,
+    "gradient_accumulation_steps": 16,
+    "max_sequence_length": 4096,
+    "save_total_limit": 2,
+    "gradient_checkpointing": true
+  }
+}

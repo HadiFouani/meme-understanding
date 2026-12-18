@@ -1,0 +1,163 @@
+[
+  {
+    "id": "Qwen/Qwen3-VL-8B-Instruct",
+    "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "gated": false,
+    "library": "transformers",
+    "model_type": "qwen3_vl",
+    "architectures": [
+      "Qwen3VLForConditionalGeneration"
+    ],
+    "auto_map": null,
+    "config_keys": [
+      "architectures",
+      "image_token_id",
+      "model_type",
+      "text_config",
+      "tie_word_embeddings",
+      "transformers_version",
+      "video_token_id",
+      "vision_config",
+      "vision_end_token_id",
+      "vision_start_token_id"
+    ]
+  },
+  {
+    "id": "OpenGVLab/InternVL3_5-8B-HF",
+    "revision": "741a7d03020411e666c6109218ab71e08151ef86",
+    "gated": false,
+    "library": "transformers",
+    "model_type": "internvl",
+    "architectures": [
+      "InternVLForConditionalGeneration"
+    ],
+    "auto_map": null,
+    "config_keys": [
+      "architectures",
+      "downsample_ratio",
+      "image_seq_length",
+      "image_token_id",
+      "model_type",
+      "projector_hidden_act",
+      "text_config",
+      "torch_dtype",
+      "transformers_version",
+      "vision_config",
+      "vision_feature_layer",
+      "vision_feature_select_strategy"
+    ]
+  },
+  {
+    "id": "google/gemma-4-12B-it",
+    "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+    "gated": false,
+    "library": "transformers",
+    "model_type": "gemma4_unified",
+    "architectures": [
+      "Gemma4UnifiedForConditionalGeneration"
+    ],
+    "auto_map": null,
+    "config_keys": [
+      "architectures",
+      "audio_config",
+      "audio_token_id",
+      "boa_token_id",
+      "boi_token_id",
+      "dtype",
+      "eoa_token_index",
+      "eoi_token_id",
+      "eos_token_id",
+      "image_token_id",
+      "initializer_range",
+      "model_type",
+      "text_config",
+      "tie_word_embeddings",
+      "transformers_version",
+      "video_token_id",
+      "vision_config"
+    ]
+  },
+  {
+    "id": "microsoft/Phi-4-multimodal-instruct",
+    "revision": "93f923e1a7727d1c4f446756212d9d3e8fcc5d81",
+    "gated": false,
+    "library": "transformers",
+    "model_type": "phi4mm",
+    "architectures": [
+      "Phi4MMForCausalLM"
+    ],
+    "auto_map": {
+      "AutoConfig": "configuration_phi4mm.Phi4MMConfig",
+      "AutoModelForCausalLM": "modeling_phi4mm.Phi4MMForCausalLM",
+      "AutoTokenizer": "Xenova/gpt-4o"
+    },
+    "config_keys": [
+      "_name_or_path",
+      "architectures",
+      "attention_bias",
+      "attention_dropout",
+      "audio_processor",
+      "auto_map",
+      "bos_token_id",
+      "embd_layer",
+      "embd_pdrop",
+      "eos_token_id",
+      "full_attn_mod",
+      "hidden_act",
+      "hidden_size",
+      "initializer_range",
+      "intermediate_size",
+      "interpolate_factor",
+      "lm_head_bias",
+      "vision_lora",
+      "speech_lora",
+      "max_position_embeddings",
+      "mlp_bias",
+      "model_type",
+      "num_attention_heads",
+      "num_hidden_layers",
+      "num_key_value_heads",
+      "original_max_position_embeddings",
+      "pad_token_id",
+      "partial_rotary_factor",
+      "resid_pdrop",
+      "rms_norm_eps",
+      "rope_scaling",
+      "rope_theta",
+      "sliding_window",
+      "tie_word_embeddings",
+      "torch_dtype",
+      "transformers_version",
+      "use_cache",
+      "vocab_size",
+      "_attn_implementation"
+    ]
+  },
+  {
+    "id": "llava-hf/llava-v1.6-mistral-7b-hf",
+    "revision": "2424fdd47412fccc66d91719126b420e9fbd7065",
+    "gated": false,
+    "library": "transformers",
+    "model_type": "llava_next",
+    "architectures": [
+      "LlavaNextForConditionalGeneration"
+    ],
+    "auto_map": null,
+    "config_keys": [
+      "architectures",
+      "ignore_index",
+      "image_grid_pinpoints",
+      "image_token_index",
+      "model_type",
+      "projector_hidden_act",
+      "text_config",
+      "torch_dtype",
+      "transformers_version",
+      "use_image_newline_parameter",
+      "vision_config",
+      "vision_feature_layer",
+      "vision_feature_select_strategy",
+      "vocab_size"
+    ]
+  }
+]

@@ -224,9 +224,27 @@ data/facebook_hateful_memes/
 data/hf_raw/
 outputs/
 checkpoints/
-models/
+/models/
 wandb/
 *.pt
 *.pth
 *.ckpt
 *.safetensors
+
+# Facebook experiment data/review exports are generated only on explicit runs.
+experiments/facebook/prepared/
+experiments/facebook/prepared_official/
+model/local_cache/
+experiments/facebook/reviews/
+experiments/facebook/config.cloud.json
+
+# Private data, local environment snapshots and generated documents
+/data/
+/Harmonisation/review/
+/model/metadata/environment.json
+/model/frameworks/
+/Meme_*.pdf
+/Meme_*.docx
+*.sqlite*
+*.local.json
+.env.*

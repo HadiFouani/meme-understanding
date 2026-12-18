@@ -1,0 +1,26 @@
+{
+  "definition_version": "project_v1",
+  "status": "source-derived mappings; not independently reviewed gold",
+  "global_rules": {
+    "unknown": "null; never replace an unannotated field with false",
+    "identity_hate_negatives": "Original non-hate negatives do not necessarily exclude all endorsed stereotypes/objectification in the expanded project definition; leave unknown unless reviewed.",
+    "polarity_scope": "MAMI and MIMIC negatives apply only to their source tasks, not global hate.",
+    "topics": "No per-example topics inferred from collection domain or protected target labels.",
+    "raw_preservation": "Every source row retained in ref.original_annotations with source file and row/key.",
+    "deduplication": "Exact decoded image pixels plus external context; retain conflicting values and splits; near-duplicate candidates require review.",
+    "text": "Whitespace cleanup only; preserve raw text, quotes, slurs, negation, emojis and punctuation in source references."
+  },
+  "datasets": {
+    "FHM_FHM-FG": "Positive identity-hate mappings; FG protected categories and attacks mapped at original granularity. Source sex category is not split into orientation/gender. Merge annotation views by image ID.",
+    "MAMI": "Preserve native misogyny. Positive stereotype/objectification/violence with misogyny supports expanded identity hate; shaming-only needs identity-basis review and does not automatically populate canonical misogyny/hate. Non-misogyny supports only absence of misogyny, not global non-hate.",
+    "PrideMM": "Keep source hate, stance and humour as auxiliary labels. Map entity targets; do not infer identity hate or LGBTQ target from source domain.",
+    "ToxicTAGS": "H maps positive identity hate; H/O support abusive toxicity; O supports positive offense. N supports absence of toxicity/offense. D toxicity remains unknown. Source N/O/D hate remains unknown under expanded project stereotypes. Native toxic/fine-grained labels preserved.",
+    "CrisisHateMM": "Join OCR and task A/B by original ID. Preserve source hate in auxiliary labels; map entity types. Review identity basis before hate conversion.",
+    "MIMIC": "Positive anti-Muslim hate maps to identity hate and religion target. Negative anti-Muslim annotation does not establish absence of every other hate type. Missing OCR stays null.",
+    "MMHS150K": "Preserve variable-count annotator votes. Identity-hate positive requires strict majority of votes in explicit identity categories 1-4; OtherHate code 5 is not assumed identity-based. Individual category requires strict majority of that category. Keep external tweet context separate from embedded OCR.",
+    "HatReD": "Join FHM-linked explanations, targets and auxiliary fields by exact image. No independent negative examples. Free-text targets kept without guessing identity categories.",
+    "HarMeme": "Preserve native harm severity as auxiliary labels and map entity targets. Source harm does not automatically mean identity hate or harmful-behavior promotion.",
+    "MultiOFF": "Source offense includes gross/obscene humor beyond the approved abusive-offense definition. Source non-offensive maps to canonical offense=false; source positives remain unknown until review. Native labels are preserved in auxiliary fields and original annotations.",
+    "GuardHarMem": "Release-specific Category 0=mockery, 1=harmful substances, 2=racism, 3=genuine. Keep harm auxiliary; Category 2 maps racism phenomenon. Canonical hate needs review; generated captions retained as source data, not ground-truth OCR."
+  }
+}
