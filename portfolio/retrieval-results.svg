@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="578" viewBox="0 0 960 578" role="img" aria-labelledby="title description">
+  <title id="title">Which examples helped Qwen detect hate?</title>
+  <desc id="description">Hateful-class F1 on 100 balanced development memes at a 0.50 threshold. Image only 42.25 percent. Image plus OCR 53.66 percent. Image and OCR with four random examples 55.19 percent averaged over three seeds. Image and OCR with four text-matched examples 70.71 percent.</desc>
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; fill: #152e40 }
+    .small { font-size: 19px; fill: #476074 }
+    .label { font-size: 23px; font-weight: 600 }
+    .score { font-size: 24px; font-weight: 700; text-anchor: end; font-variant-numeric: tabular-nums }
+    .accent { fill: #006755 }
+  </style>
+  <rect width="960" height="578" rx="22" fill="#f3f7f8"/>
+  <g transform="translate(46 0)">
+    <text y="50" font-size="18" font-weight="700" letter-spacing="2.2" class="accent">FACEBOOK HATEFUL MEMES  /  DEVELOPMENT</text>
+    <text y="101" font-size="37" font-weight="700">Which examples helped Qwen detect hate?</text>
+    <text y="139" class="small">Hateful-class F1  ·  100 memes, 50 per class  ·  Decision threshold of 0.50</text>
+    <g fill="#dce6eb">
+      <rect y="213" width="868" height="18" rx="9"/>
+      <rect y="295" width="868" height="18" rx="9"/>
+      <rect y="377" width="868" height="18" rx="9"/>
+      <rect y="459" width="868" height="18" rx="9"/>
+    </g>
+    <g fill="#52778e">
+      <rect y="213" width="366.73" height="18" rx="9"/>
+      <rect y="295" width="465.77" height="18" rx="9"/>
+      <rect y="377" width="479.05" height="18" rx="9"/>
+      <rect y="459" width="613.76" height="18" rx="9" fill="#00816d"/>
+    </g>
+    <text class="label" y="199">Image only</text>
+    <text class="score" x="868" y="199">42.25%</text>
+    <text class="label" y="281">Image + OCR</text>
+    <text class="score" x="868" y="281">53.66%</text>
+    <text class="label" y="363">Image + OCR + four random examples</text>
+    <text class="score" x="868" y="363">55.19%</text>
+    <text class="label accent" y="445">Image + OCR + four text-matched examples</text>
+    <text class="score accent" x="868" y="445">70.71%</text>
+    <path d="M0 508H868" stroke="#c1d1d9"/>
+    <text y="546" class="small">Qwen3-VL-8B-Instruct  ·  Random selection shows the mean across three seeds.</text>
+  </g>
+</svg>
